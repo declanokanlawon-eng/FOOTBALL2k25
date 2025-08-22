@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Football Stats</title>
+<style>
+/* Paste your CSS here from JSFiddle */
+body { font-family: Arial, sans-serif; background-color: #f0f2f5; padding: 20px; }
+h1 { text-align: center; }
+.tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab { padding: 10px 20px; cursor: pointer; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.tab.active { background: #007bff; color: white; }
+iframe { border: none; display: none; }
+iframe.active { display: block; }
+#tables iframe { display: block; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Live Football Stats</h1>
+
+<div class="tabs">
+  <div class="tab active" data-target="matches">Live Matches</div>
+  <div class="tab" data-target="tables">League Tables</div>
+</div>
+
+<!-- Live Matches (ScoreBat) -->
+<iframe src="https://www.scorebat.com/embed/livescores/" class="active" id="matches" width="100%" height="600"></iframe>
+
+<!-- League Tables -->
+<div id="tables">
+  <iframe src="https://www.fctables.com/standings/premier-league/?widget=true" width="100%" height="400"></iframe>
+  <iframe src="https://www.fctables.com/standings/la-liga/?widget=true" width="100%" height="400"></iframe>
+  <iframe src="https://www.fctables.com/standings/serie-a/?widget=true" width="100%" height="400"></iframe>
+  <iframe src="https://www.fctables.com/standings/bundesliga/?widget=true" width="100%" height="400"></iframe>
+</div>
+
+<script>
+// Tabs functionality
+const tabs = document.querySelectorAll('.tab');
+const matchesIframe = document.getElementById('matches');
+const tablesDiv = document.getElementById('tables');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    if(tab.dataset.target === 'matches'){
+      matchesIframe.classList.add('active');
+      tablesDiv.style.display = 'none';
+    } else {
+      matchesIframe.classList.remove('active');
+      tablesDiv.style.display = 'block';
+    }
+  });
+});
+
+// Initialize
+tablesDiv.style.display = 'none';
+</script>
+
+</body>
+</html>
